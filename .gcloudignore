@@ -1,0 +1,4 @@
+# Ignore files for gcloud
+.env
+.venv
+node_modules

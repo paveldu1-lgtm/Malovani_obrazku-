@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+Pillow
+numpy
+opencv-python-headless
+requests
+python-multipart
+google-api-python-client
+google-auth
