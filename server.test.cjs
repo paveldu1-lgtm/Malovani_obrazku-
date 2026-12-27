@@ -16,9 +16,13 @@ test('generates an image through OpenAI', async () => {
   await withServer(async (url, options) => {
     assert.equal(url, 'https://api.openai.com/v1/images/generations')
     assert.equal(options.headers.Authorization, 'Bearer test-key')
-    assert.deepEqual(JSON.parse(options.body), {
-      model: 'gpt-image-1', prompt: 'kočka', size: '1024x1024'
-    })
+    const body = JSON.parse(options.body)
+    assert.equal(body.model, 'gpt-image-1')
+    assert.equal(body.size, '1024x1024')
+    assert.match(body.prompt, /subject realistically/)
+    assert.match(body.prompt, /kočka/)
+    assert.match(body.prompt, /fully enclosed/)
+    assert.match(body.prompt, /No colors, gray, shading/)
     return new Response(JSON.stringify({ data: [{ b64_json: 'image-data' }] }), { status: 200 })
   }, async base => {
     const response = await fetch(`${base}/generate`, {

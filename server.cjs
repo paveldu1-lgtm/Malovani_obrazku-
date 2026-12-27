@@ -54,7 +54,13 @@ function createServer({ apiKey, fetchImpl = fetch }) {
           'Authorization': `Bearer ${apiKey}`,
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ model: 'gpt-image-1', prompt: input.prompt.trim(), size: '1024x1024' }),
+        body: JSON.stringify({
+          model: 'gpt-image-1',
+          prompt: `Create a printable black-and-white coloring page depicting the following subject realistically, with natural proportions and recognizable details: ${input.prompt.trim()}
+
+Use clean, continuous black outlines on a plain white background. Make the areas to be colored white, clearly separated, and fully enclosed by connected outlines, with no gaps between boundaries. Use sufficiently large, distinct areas that are easy to color; avoid tiny or crowded details. Keep important details while simplifying textures into outlines. No colors, gray, shading, gradients, hatching, filled black areas, text, or watermarks.`,
+          size: '1024x1024'
+        }),
         signal: AbortSignal.timeout(120000)
       })
       if (!response.ok) {
