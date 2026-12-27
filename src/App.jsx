@@ -8,26 +8,23 @@ export default function App() {
   async function handleGenerate() {
     setLoading(true)
     try {
-      // TODO: replace with your backend URL
       const resp = await fetch('/api/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ prompt })
       })
-      if (resp.ok) {
-        // Expect JSON { image_base64 }
-        const data = await resp.json()
-        if (data.image_base64) {
-          setImageUrl('data:image/png;base64,' + data.image_base64)
-        } else if (data.image_url) {
-          setImageUrl(data.image_url)
-        }
+      const data = await resp.json()
+      if (!resp.ok) throw new Error(data.error || `Chyba serveru: ${resp.status}`)
+      if (data.image_base64) {
+        setImageUrl('data:image/png;base64,' + data.image_base64)
+      } else if (data.image_url) {
+        setImageUrl(data.image_url)
       } else {
-        alert('Server error: ' + resp.status)
+        throw new Error('Server nevrátil obrázek.')
       }
     } catch (e) {
       console.error(e)
-      alert('Chyba při volání backendu')
+      alert(e.message || 'Chyba při volání backendu')
     } finally {
       setLoading(false)
     }
@@ -81,7 +78,7 @@ export default function App() {
       </div>
 
       <footer>
-        <small>Backend není připojen — nahraďte endpoint /api/generate svým serverem nebo lokální implementací.</small>
+        <small>Generování obrázků využívá OpenAI API.</small>
       </footer>
     </div>
   )

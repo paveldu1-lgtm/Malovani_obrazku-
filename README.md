@@ -1,19 +1,34 @@
-# Malování obrázků — PWA scaffold
+# Malování obrázků — PWA
 
-Toto je minimální scaffold PWA frontend (React + Vite) pro projekt "Malovani_obrazku-".
+Frontend v Reactu s lokálním Node.js backendem pro generování obrázků přes OpenAI API.
 
-Co obsahuje:
-- jednoduché UI pro zadání promptu a zobrazení vygenerovaného obrázku
-- tlačítko Export / Share (používá Web Share API nebo fallback ke stažení)
-- základní manifest a service worker
+## Spuštění ve Windows
 
-Jak spustit lokálně:
-1. Nainstalujte závislosti: npm install
-2. Spusťte vývojový server: npm run dev
-3. Otevřete v prohlížeči: http://localhost:5173
+Je potřeba Node.js 18 nebo novější a OpenAI API klíč s přístupem k modelu `gpt-image-1`. Generování může být zpoplatněno; případné limity a fakturaci spravujete u OpenAI.
 
-Backend:
-- Projekt obsahuje volání na /api/generate jako stub. Nahraďte to vlastním backendem (např. FastAPI), který vrací JSON { image_base64: "..." } nebo { image_url: "..." }.
+V adresáři projektu nainstalujte závislosti a v prvním okně PowerShellu spusťte backend:
 
-Poznámka o backendu na Google Disku:
-- Google Drive není přímo server pro spouštění backendového kódu. Můžete však ukládat výsledné obrázky na Drive (pomocí Drive API) nebo hostovat statický frontend na Drive (omezeně), ale pro volání modelů a postprocessingu doporučuji malý server (lokálně nebo na VPS) který bude ukládat soubory do Drive přes API pokud to potřebujete.
+```powershell
+npm install
+$env:OPENAI_API_KEY = "váš-api-klíč"
+npm run backend
+```
+
+Klíč zadávejte pouze na svém počítači, nesdílejte jej a nevkládejte do zdrojových souborů. Proměnná platí pro aktuální okno PowerShellu.
+
+V druhém okně PowerShellu přejděte do stejného adresáře a spusťte frontend:
+
+```powershell
+npm run dev
+```
+
+Otevřete adresu vypsanou Vite, obvykle `http://localhost:5173`. Backend musí zůstat spuštěný. Vývojový server přesměrovává `/api/generate` na lokální backend (`127.0.0.1:8000/generate`); klíč se do prohlížeče neposílá.
+
+Backend je určen pouze pro lokální použití, naslouchá jen na localhostu a nemá ověřování uživatelů. Pro veřejné nasazení je nutné doplnit zabezpečení, omezení provozu a vhodný reverse proxy. Samotné `npm run preview` API nepřesměrovává.
+
+Kontroly:
+
+```powershell
+npm test
+npm run build
+```
